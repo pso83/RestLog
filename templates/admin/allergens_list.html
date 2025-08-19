@@ -1,0 +1,23 @@
+{% extends "admin/layout.html" %}
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2>Allergènes</h2>
+  <a class="btn btn-danger" href="{{ url_for('admin.allergen_form') }}">Nouvel allergène</a>
+</div>
+<table class="table table-sm align-middle">
+  <thead><tr><th>#</th><th>Code</th><th>Libellé</th><th>Icône</th><th></th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.code }}</td>
+      <td>{{ r.label }}</td>
+      <td>{{ r.icon or "" }}</td>
+      <td class="text-end">
+        <a class="btn btn-outline-light btn-sm" href="{{ url_for('admin.allergen_form', id=r.id) }}">Éditer</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "admin/layout.html" %}
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2>Tables</h2>
+  <form class="d-flex gap-2" method="post" action="{{ url_for('admin.tables_new') }}">
+    <input name="name" class="form-control" placeholder="Nom (ex: Table 12)" required>
+    <button class="btn btn-danger">Ajouter</button>
+  </form>
+</div>
+<table class="table table-sm align-middle">
+  <thead><tr><th>#</th><th>Nom</th><th>Token</th><th>QR</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.name }}</td>
+      <td class="small">{{ r.qr_token }}</td>
+      <td><a class="btn btn-outline-light btn-sm" href="{{ url_for('admin.table_qr', id=r.id) }}">Télécharger QR</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

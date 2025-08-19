@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-lg-3">
+    <div class="list-group">
+      <a class="list-group-item list-group-item-action" href="{{ url_for('admin.categories_list') }}">Catégories</a>
+      <a class="list-group-item list-group-item-action" href="{{ url_for('admin.products_list') }}">Produits</a>
+      <a class="list-group-item list-group-item-action" href="{{ url_for('admin.allergens_list') }}">Allergènes</a>
+      <a class="list-group-item list-group-item-action" href="{{ url_for('admin.tables_list') }}">Tables & QR</a>
+    </div>
+  </div>
+  <div class="col-12 col-lg-9">
+    {% block admin_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

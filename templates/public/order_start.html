@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Bienvenue 👋</h1>
+<p class="text-secondary">Indiquez le nombre de personnes à table.</p>
+<form method="post" class="row gy-2 gx-3 align-items-center">
+  <div class="col-auto">
+    <label for="party" class="col-form-label">Couverts</label>
+  </div>
+  <div class="col-auto">
+    <input type="number" min="1" value="2" name="party_size" id="party" class="form-control" style="width:120px">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-danger">Continuer</button>
+  </div>
+</form>
+{% endblock %}

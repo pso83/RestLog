@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Panier</h1>
+
+{% if success %}
+  <div class="alert alert-success">Commande envoyée ! (N° {{order_id}})</div>
+{% endif %}
+
+{% if not cart %}
+  <p class="text-secondary">Votre panier est vide.</p>
+  <a class="btn btn-danger" href="{{ url_for('order.menu') }}">Retour à la carte</a>
+{% else %}
+<form method="post" action="{{ url_for('order.cart_update') }}">
+  <table class="table align-middle">
+    <thead><tr><th>Article</th><th style="width:140px">Quantité</th><th class="text-end">Prix</th></tr></thead>
+    <tbody>
+      {% set total = 0 %}
+      {% for it in cart %}
+        {% set line = it.qty * it.unit_cents %}
+        {% set total = total + line %}
+        <tr>
+          <td>{{ it.name }}</td>
+          <td><input type="number" name="qty" value="{{it.qty}}" min="0" class="form-control" /></td>
+          <td class="text-end">{{ "%.2f"|format(line/100) }} €</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th colspan="2" class="text-end">Total</th>
+        <th class="text-end">{{ "%.2f"|format(total/100) }} €</th>
+      </tr>
+    </tfoot>
+  </table>
+  <div class="d-flex gap-2">
+    <button class="btn btn-outline-light">Mettre à jour</button>
+    <form method="post" action="{{ url_for('order.submit') }}"></form>
+  </div>
+</form>
+<form method="post" action="{{ url_for('order.submit') }}">
+  <button class="btn btn-danger mt-2">Envoyer la commande</button>
+</form>
+{% endif %}
+{% endblock %}
